@@ -584,3 +584,5 @@ zmaticoo.com,5135063,RESELLER
 zmaticoo.com,5135224,RESELLER
 zmaticoo.com,5135302,RESELLER
 zoomd.com,88478941,RESELLER
+
+google.com, pub-5242703967227124, DIRECT, f08c47fec0942fa0
