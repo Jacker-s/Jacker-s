@@ -1,143 +1,79 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Política de Privacidade oficial do aplicativo Deli Filmes e Séries: declaração de não coleta de dados pessoais, uso anônimo, segurança e conformidade com a LGPD e Google Play.">
-  <link rel="canonical" href="https://silversdev.space/apps/deli/privacy.html">
-  <title>Política de Privacidade - Deli Filmes e Séries | Silver's Apps</title>
-  <link rel="icon" href="../../assets/deli-logo.png">
-  <link rel="stylesheet" href="../../assets/site.css">
-  <script src="../../assets/site.js" defer></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidade e Exclusão de Dados — Deli</title>
+  <style>
+    :root { --bg:#080d1a; --card:#10182b; --border:rgba(255,255,255,0.08); --primary:#4da6ff; --text:#f1f5f9; --muted:#94a3b8; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.65; padding:32px 18px 64px; }
+    .wrap { max-width:820px; margin:0 auto; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:24px; padding:28px; margin-bottom:20px; }
+    h1 { font-size:28px; font-weight:900; margin-bottom:6px; }
+    h2 { font-size:18px; font-weight:800; color:var(--primary); margin-bottom:10px; }
+    p, li { color:var(--muted); font-size:15px; margin-bottom:8px; }
+    ul { padding-left:20px; }
+    strong { color:var(--text); }
+    a { color:var(--primary); text-decoration:none; }
+    .badge { display:inline-block; background:rgba(77,166,255,0.14); color:var(--primary); font-size:12px; font-weight:800; padding:4px 12px; border-radius:99px; margin-bottom:12px; }
+  </style>
 </head>
 <body>
-<header class="site-header">
-  <div class="container nav">
-    <a class="brand" href="../../">
-      <img class="brand-mark" src="../../assets/deli-logo.png" alt="Logotipo Deli Filmes e Séries">
-      <span>Deli Filmes e Séries<small>Política de Privacidade</small></span>
-    </a>
-    <nav class="nav-links">
-      <a href="./">Aplicativo</a>
-      <a aria-current="page" href="privacy.html">Privacidade</a>
-      <a href="terms.html">Termos de Uso</a>
-      <a href="deletion.html">Excluir Dados</a>
-      <a href="mailto:jackson.dev.silva@gmail.com">Contato</a>
-    </nav>
-    <button class="icon-button" data-theme-toggle type="button" aria-label="Alternar tema">🌓</button>
+  <div class="wrap">
+    <div class="card">
+      <span class="badge">DELI • COM.JACK.DELI</span>
+      <h1>Política de Privacidade e Termos de Uso</h1>
+      <p>Última atualização: Dezembro de 2026 • Aplicativo: <strong>Deli</strong></p>
+      <p>Esta Política de Privacidade descreve como o aplicativo <strong>Deli</strong> trata as informações dos usuários, incluindo o uso opcional de conta Google, sincronização na nuvem, armazenamento local, anúncios e exclusão de dados.</p>
+    </div>
+
+    <div class="card">
+      <h2>1. Sobre o Aplicativo</h2>
+      <p>O <strong>Deli</strong> é um reprodutor de mídia e organizador de listas e guias de programação (EPG). O aplicativo pode ser utilizado sem criação de conta e sem coleta de dados pessoais na nuvem.</p>
+    </div>
+
+    <div class="card">
+      <h2>2. Login com Conta Google (Opcional) e Dados Salvos na Nuvem</h2>
+      <p>O login com conta Google no Deli é <strong>totalmente opcional</strong>. Caso o usuário opte por não fazer login, <strong>nenhum dado pessoal é coletado ou armazenado na nuvem</strong> — todas as preferências permanecem exclusivamente no dispositivo.</p>
+      <p>Quando o usuário aceita os Termos de Uso e opta por entrar com sua conta Google (via Firebase Authentication), os seguintes dados são armazenados de forma privada no Google Cloud Firestore apenas para sincronização do perfil entre dispositivos:</p>
+      <ul>
+        <li><strong>Nome de exibição, e-mail e foto de perfil</strong> fornecidos pela conta Google;</li>
+        <li><strong>Avatar selecionado e tema visual</strong> do aplicativo;</li>
+        <li><strong>Favoritos (Minha Lista), histórico de reprodução e lista selecionada</strong>.</li>
+      </ul>
+      <p>Os dados são acessíveis exclusivamente pelo próprio usuário autenticado e nunca são vendidos ou compartilhados com terceiros.</p>
+    </div>
+
+    <div class="card">
+      <h2>3. Armazenamento Local e Downloads Offline</h2>
+      <p>Cache de listas, guia de programação (EPG), configurações de DNS/player e arquivos baixados para reprodução offline ficam gravados exclusivamente no armazenamento interno do dispositivo do usuário.</p>
+    </div>
+
+    <div class="card">
+      <h2>4. Anúncios e Recursos Premiados</h2>
+      <p>Para manter o aplicativo gratuito, o Deli exibe anúncios por meio do <strong>Google AdMob</strong> e redes parceiras de mediação (como Meta Audience Network, Unity Ads e Liftoff/Vungle), incluindo anúncios premiados opcionais para desbloqueio de temas, episódios e downloads offline. Esses provedores podem coletar identificadores de publicidade do dispositivo conforme suas próprias políticas de privacidade.</p>
+    </div>
+
+    <div class="card">
+      <h2>5. Rede Local e Transmissão (Cast / Smart TV)</h2>
+      <p>Os recursos de transmissão utilizam a rede Wi-Fi local apenas para descobrir e conectar-se a Smart TVs e dispositivos Chromecast compatíveis na mesma rede.</p>
+    </div>
+
+    <div class="card" id="excluir-dados">
+      <h2>6. Como Excluir sua Conta e seus Dados na Nuvem</h2>
+      <p>Você pode apagar permanentemente todos os seus dados salvos na nuvem a qualquer momento diretamente pelo aplicativo:</p>
+      <ul>
+        <li>Abra o aplicativo <strong>Deli</strong>;</li>
+        <li>Acesse <strong>Meu Perfil</strong> (ícone do avatar no canto superior direito);</li>
+        <li>Toque sobre o <strong>card do seu perfil Google</strong>;</li>
+        <li>Confirme em <strong>"Apagar meus dados"</strong>.</li>
+      </ul>
+      <p>A exclusão remove imediatamente o documento do usuário no Cloud Firestore (nome, e-mail, foto, favoritos, histórico e preferências) e desconecta a conta Google. Caso prefira solicitar a exclusão por e-mail, entre em contato com: <a href="mailto:jackson.dev.silva@gmail.com">jackson.dev.silva@gmail.com</a>.</p>
+    </div>
+
+    <p style="text-align:center;margin-top:16px;"><a href="https://silversdev.space/">← Voltar para Silvers Dev</a></p>
   </div>
-</header>
-
-<main>
-  <section class="page-hero">
-    <div class="container">
-      <div class="breadcrumbs">
-        <a href="../../">Início</a><span>&gt;</span>
-        <a href="./">Deli Filmes e Séries</a><span>&gt;</span>Privacidade
-      </div>
-      <span class="eyebrow">Documento Legal e de Conformidade</span>
-      <h1>Política de <span class="gradient-text">Privacidade</span></h1>
-      <p class="lead">
-        <strong>Deli Filmes e Séries</strong> (Identificador de Pacote Android: <code>com.adpulse.insights</code>)<br>
-        Última atualização: 4 de outubro de 2026 • Em estrita conformidade com a LGPD (Lei nº 13.709/2018) e Diretrizes do Google Play.
-      </p>
-      <div class="tags" style="margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap;">
-        <span class="tag" style="background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid #10b981;">🛡️ NÃO Coleta Dados Pessoais</span>
-        <span class="tag">Uso 100% Anônimo</span>
-        <span class="tag">Sem Cadastro de Conta</span>
-        <span class="tag">Indexador Público</span>
-        <span class="tag">Conformidade LGPD</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container policy-layout">
-      <article class="policy-content">
-        
-        <div class="policy-card notice" style="border-left: 4px solid #10b981; background: rgba(16, 185, 129, 0.08); padding: 20px; border-radius: 8px; margin-bottom: 24px;">
-          <strong style="color: #10b981; font-size: 17px; display: block; margin-bottom: 8px;">Compromisso de Privacidade: O Aplicativo Não Coleta Dados</strong>
-          <p style="margin: 0; line-height: 1.6;">
-            O <strong>Deli Filmes e Séries</strong> respeita integralmente a privacidade de seus usuários. <strong>Nosso aplicativo NÃO coleta, NÃO armazena e NÃO compartilha quaisquer dados pessoais identificáveis</strong> (como nome, endereço de e-mail, número de telefone, localização física ou lista de contatos). Você utiliza o aplicativo de forma totalmente anônima e gratuita.
-          </p>
-        </div>
-
-        <div class="policy-card">
-          <h2>1. Identificação do Responsável</h2>
-          <p>
-            O aplicativo <strong>Deli Filmes e Séries</strong> (pacote <code>com.adpulse.insights</code>) é mantido pelo desenvolvedor independente <strong>Jackson Silva</strong>, com canal oficial de atendimento via e-mail em <a href="mailto:jackson.dev.silva@gmail.com">jackson.dev.silva@gmail.com</a>.
-          </p>
-        </div>
-
-        <div class="policy-card">
-          <h2>2. Natureza do Serviço e Conteúdo</h2>
-          <p>
-            O <strong>Deli Filmes e Séries</strong> opera exclusivamente como um indexador automatizado de informações e links públicos de entretenimento disponíveis na internet (via bases públicas como The Movie Database). O aplicativo <strong>não hospeda, não armazena e não transmite vídeos em servidores próprios</strong>.
-          </p>
-        </div>
-
-        <div class="policy-card">
-          <h2>3. Informações de Armazenamento Local</h2>
-          <p>
-            Para que você tenha uma boa experiência (como marcar filmes na seção "Minha Lista" ou retomar o ponto onde parou um vídeo), o aplicativo armazena essas preferências <strong>exclusivamente na memória interna local do seu próprio aparelho</strong>.
-          </p>
-          <p>
-            Essas informações locais <strong>nunca são transmitidas para nenhum servidor externo</strong> e podem ser apagadas a qualquer momento limpando os dados do aplicativo nas configurações do Android ou desinstalando o app.
-          </p>
-        </div>
-
-        <div class="policy-card">
-          <h2>4. Publicidade de Terceiros (Google AdMob)</h2>
-          <p>
-            Para manter o serviço 100% gratuito e sem custos para os usuários, o aplicativo integra o SDK de anúncios do <strong>Google AdMob</strong>. O AdMob pode processar identificadores técnicos anônimos do dispositivo (como o ID de Publicidade do Google) com a finalidade exclusiva de exibição e controle de frequência de anúncios, em estrita conformidade com as Políticas de Dados do Google Play e a LGPD. O desenvolvedor do Deli Filmes e Séries não tem acesso a esses dados técnicos de forma pessoal.
-          </p>
-        </div>
-
-        <div class="policy-card">
-          <h2>5. Ausência de Contas e Exclusão de Dados</h2>
-          <p>
-            Como o aplicativo <strong>não possui sistema de login e não armazena dados de usuários</strong>, não existem perfis ou contas a serem encerrados. A remoção de qualquer dado local do dispositivo é feita de forma autônoma pelo próprio usuário desinstalando o aplicativo.
-          </p>
-        </div>
-
-        <div class="policy-card">
-          <h2>6. Privacidade de Menores de Idade</h2>
-          <p>
-            O aplicativo não é direcionado a crianças menores de 13 anos e, em total conformidade com nossa política de não coleta, <strong>não coletamos intencionalmente informações de nenhuma pessoa</strong>, independentemente da idade.
-          </p>
-        </div>
-
-        <div class="policy-card">
-          <h2>7. Canais de Contato e Dúvidas</h2>
-          <p>
-            Para esclarecer dúvidas sobre esta Política de Privacidade ou fazer solicitações, entre em contato através do e-mail: <a href="mailto:jackson.dev.silva@gmail.com">jackson.dev.silva@gmail.com</a>.
-          </p>
-        </div>
-
-      </article>
-      <aside class="panel">
-        <h2>Ficha do Aplicativo</h2>
-        <ul class="fact-list">
-          <li><span>Aplicativo</span><strong>Deli Filmes e Séries</strong></li>
-          <li><span>Pacote Android</span><strong>com.adpulse.insights</strong></li>
-          <li><span>Coleta de Dados</span><strong>NÃO COLETA</strong></li>
-          <li><span>Cadastro Obrigatório</span><strong>Não</strong></li>
-          <li><span>Desenvolvedor</span><strong>Jackson Silva</strong></li>
-          <li><span>Legislação</span><strong>LGPD (Brasil)</strong></li>
-        </ul>
-      </aside>
-    </div>
-  </section>
-</main>
-<footer class="footer">
-  <div class="container footer-grid">
-    <div>© <span data-year>2026</span> Deli Filmes e Séries • Jackson Silva</div>
-    <div class="footer-links">
-      <a href="privacy.html">Privacidade</a>
-      <a href="deletion.html">Excluir Dados</a>
-      <a href="terms.html">Termos</a>
-    </div>
-  </div>
-</footer>
 </body>
 </html>
+
