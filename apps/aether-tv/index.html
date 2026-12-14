@@ -3,113 +3,383 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Aether TV: Player de mídia rápido com listas, guia EPG, Chromecast, DLNA, DNS sobre HTTPS e downloads offline para Android.">
+  <title>Aether TV Grátis — Filmes, Séries, Animes e TV ao Vivo no Android</title>
+  <meta name="description" content="Baixe grátis o Aether TV na Google Play! Assista filmes, séries, animes e canais de TV ao vivo em HD, com guia EPG, Chromecast, DLNA e downloads offline — sem precisar de login.">
   <link rel="canonical" href="https://silversdev.space/apps/aether-tv/">
-  <title>Aether TV: Player e Guia EPG — Aplicativo Oficial | Silver's Apps</title>
   <link rel="icon" href="../../assets/app-icons/aether-tv.png">
-  <link rel="stylesheet" href="../../assets/site.css">
-  <script src="../../assets/site.js" defer></script>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Aether TV Grátis — Filmes, Séries, Animes e TV ao Vivo">
+  <meta property="og:description" content="Tudo em um só app gratuito para Android: filmes, séries, animes, canais ao vivo, guia EPG, Chromecast e modo offline. Sem cadastro!">
+  <meta property="og:image" content="https://silversdev.space/assets/aether-tv/aether-tv-feature-graphic-1024x500.png">
+  <meta property="og:url" content="https://silversdev.space/apps/aether-tv/">
+  <style>
+    :root {
+      --bg: #060b18;
+      --bg-soft: #0c1428;
+      --card: rgba(17, 27, 52, 0.78);
+      --border: rgba(96, 165, 250, 0.22);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --blue: #2563eb;
+      --indigo: #6366f1;
+      --green: #34d399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(900px 500px at 15% -5%, rgba(56, 189, 248, 0.22), transparent 60%),
+        radial-gradient(800px 520px at 88% 10%, rgba(99, 102, 241, 0.2), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(6, 11, 24, 0.78);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.15rem; }
+    .brand img { width: 40px; height: 40px; border-radius: 12px; box-shadow: 0 6px 18px rgba(56,189,248,.28); }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: .95rem; color: var(--muted); }
+    .nav-links a:hover { color: #fff; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 13px 24px; border-radius: 999px; font-weight: 700; font-size: .98rem;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+      cursor: pointer; border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #38bdf8, #2563eb);
+      color: #fff;
+      box-shadow: 0 12px 30px rgba(37, 99, 235, 0.42);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(56, 189, 248, 0.5); }
+    .btn-ghost {
+      background: rgba(255,255,255,.05);
+      border-color: var(--border);
+      color: #e2e8f0;
+    }
+    .btn-ghost:hover { background: rgba(56,189,248,.12); border-color: rgba(56,189,248,.5); }
+    .btn-sm { padding: 9px 18px; font-size: .9rem; }
+
+    /* Hero */
+    .hero { padding: 64px 0 48px; }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 44px; align-items: center;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc; font-size: .84rem; font-weight: 700; letter-spacing: .04em;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(2.1rem, 4.4vw, 3.45rem);
+      line-height: 1.1; font-weight: 900; letter-spacing: -.02em;
+      margin-bottom: 18px;
+    }
+    .grad {
+      background: linear-gradient(95deg, #7dd3fc, #38bdf8 45%, #818cf8);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .lead {
+      font-size: 1.1rem; color: #cbd5e1; max-width: 560px; margin-bottom: 28px;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 26px; }
+    .trust-row {
+      display: flex; flex-wrap: wrap; gap: 18px; font-size: .9rem; color: var(--muted);
+    }
+    .trust-row span { display: inline-flex; align-items: center; gap: 6px; }
+    .trust-row strong { color: #e2e8f0; }
+
+    .hero-visual {
+      position: relative; display: flex; justify-content: center;
+    }
+    .hero-banner {
+      width: 100%; border-radius: 24px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), 0 0 50px rgba(56, 189, 248, 0.16);
+      display: block;
+    }
+
+    /* Highlights strip */
+    .strip {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+      margin: 24px 0 64px;
+    }
+    .stat-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 20px; text-align: center;
+    }
+    .stat-card .emoji { font-size: 1.75rem; margin-bottom: 6px; display: block; }
+    .stat-card strong { display: block; font-size: 1.05rem; margin-bottom: 4px; }
+    .stat-card span { font-size: .88rem; color: var(--muted); }
+
+    /* Sections */
+    section { padding: 48px 0; }
+    .section-head { text-align: center; max-width: 680px; margin: 0 auto 36px; }
+    .section-head h2 { font-size: clamp(1.65rem, 3vw, 2.35rem); font-weight: 800; margin-bottom: 10px; }
+    .section-head p { color: var(--muted); font-size: 1.02rem; }
+
+    /* Screens gallery */
+    .gallery {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
+    }
+    .screen-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 22px; padding: 10px; overflow: hidden;
+      transition: transform .22s ease, border-color .22s ease;
+    }
+    .screen-card:hover { transform: translateY(-6px); border-color: rgba(56, 189, 248, 0.6); }
+    .screen-card img { width: 100%; border-radius: 15px; display: block; }
+
+    /* Features */
+    .features-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+    }
+    .feat {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 22px; padding: 24px;
+    }
+    .feat-icon {
+      width: 46px; height: 46px; border-radius: 14px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      display: grid; place-items: center; font-size: 1.35rem; margin-bottom: 14px;
+    }
+    .feat h3 { font-size: 1.1rem; margin-bottom: 8px; }
+    .feat p { color: var(--muted); font-size: .95rem; }
+
+    /* Final CTA box */
+    .cta-box {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.18), rgba(99, 102, 241, 0.18));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 28px; padding: 48px 28px; text-align: center;
+      margin: 24px 0 40px;
+    }
+    .cta-box h2 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); margin-bottom: 12px; }
+    .cta-box p { color: #cbd5e1; max-width: 600px; margin: 0 auto 26px; }
+
+    /* FAQ */
+    .faq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .faq {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 20px;
+    }
+    .faq h3 { font-size: 1rem; margin-bottom: 6px; color: #e0f2fe; }
+    .faq p { font-size: .93rem; color: var(--muted); }
+
+    footer {
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      padding: 32px 0 44px; color: var(--muted); font-size: .9rem;
+    }
+    .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+    .foot-links { display: flex; gap: 18px; }
+    .foot-links a:hover { color: #fff; }
+
+    @media (max-width: 920px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .strip { grid-template-columns: repeat(2, 1fr); }
+      .gallery { grid-template-columns: repeat(2, 1fr); }
+      .features-grid { grid-template-columns: 1fr; }
+      .faq-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
 </head>
 <body>
-<header class="site-header">
+
+<header>
   <div class="container nav">
     <a class="brand" href="./">
-      <img class="brand-mark" src="../../assets/app-icons/aether-tv.png" alt="Logotipo Aether TV">
-      <span>Aether TV<small>Player • Guia EPG • Cast</small></span>
+      <img src="../../assets/app-icons/aether-tv.png" alt="Ícone Aether TV">
+      <span>Aether TV</span>
     </a>
     <nav class="nav-links">
-      <a aria-current="page" href="./">Aplicativo</a>
+      <a href="#telas">Telas</a>
+      <a href="#recursos">Recursos</a>
+      <a href="#faq">Dúvidas</a>
       <a href="privacy.html">Privacidade</a>
-      <a href="mailto:jackson.dev.silva@gmail.com">Contato</a>
     </nav>
-    <button class="icon-button" data-theme-toggle type="button" aria-label="Alternar tema">🌓</button>
+    <a class="btn btn-primary btn-sm" href="https://play.google.com/store/apps/details?id=com.silvers.sensory" target="_blank" rel="noopener">
+      ▶ Baixar Grátis
+    </a>
   </div>
 </header>
 
 <main>
-  <section class="page-hero">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="pill">⚡ 100% GRÁTIS • SEM CADASTRO OU LOGIN</span>
+        <h1>Filmes, Séries, Animes e <span class="grad">TV ao Vivo Grátis</span> no seu Android.</h1>
+        <p class="lead">
+          Assista seus filmes favoritos, maratone séries e animes em HD e acompanhe canais de TV ao vivo com guia EPG, Chromecast e downloads offline — tudo em um app leve, rápido e pronto para usar na hora.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.silvers.sensory" target="_blank" rel="noopener">
+            ▶ Baixar na Google Play
+          </a>
+          <a class="btn btn-ghost" href="#telas">Ver Telas do App</a>
+        </div>
+        <div class="trust-row">
+          <span>✅ <strong>Sem login obrigatório</strong></span>
+          <span>📡 <strong>Chromecast &amp; DLNA</strong></span>
+          <span>⬇️ <strong>Modo Offline</strong></span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img class="hero-banner" src="../../assets/aether-tv/aether-tv-feature-graphic-1024x500.png" alt="Aether TV — Filmes, Séries, Animes e TV ao Vivo">
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="strip">
+      <div class="stat-card">
+        <span class="emoji">🎬</span>
+        <strong>Filmes em HD</strong>
+        <span>Destaques, lançamentos e busca rápida</span>
+      </div>
+      <div class="stat-card">
+        <span class="emoji">🎌</span>
+        <strong>Séries &amp; Animes</strong>
+        <span>Episódios organizados + continuar assistindo</span>
+      </div>
+      <div class="stat-card">
+        <span class="emoji">📺</span>
+        <strong>TV ao Vivo + EPG</strong>
+        <span>Guia de programação e lembretes</span>
+      </div>
+      <div class="stat-card">
+        <span class="emoji">📡</span>
+        <strong>Transmita na TV</strong>
+        <span>Chromecast e Smart TVs via Wi-Fi</span>
+      </div>
+    </div>
+  </div>
+
+  <section id="telas">
     <div class="container">
-      <div class="breadcrumbs">
-        <a href="../../">Início</a><span>&gt;</span>
-        <a href="../">Apps</a><span>&gt;</span>Aether TV
+      <div class="section-head">
+        <h2>Veja o Aether TV por dentro</h2>
+        <p>Interface moderna, limpa e pensada para você encontrar o que assistir em poucos segundos.</p>
       </div>
-      <span class="eyebrow">Entretenimento • Player de Mídia</span>
-      <h1>Sua mídia organizada, <span class="gradient-text">rápida, fluida e sem login.</span></h1>
-      <p class="lead">
-        O Aether TV é um reprodutor de mídia moderno para Android com suporte a listas, guia de programação (EPG), lembretes, downloads offline, transmissão para Smart TV (Chromecast e DLNA) e DNS sobre HTTPS integrado.
-      </p>
-      <div class="actions">
-        <a class="button primary" href="privacy.html">Política de Privacidade</a>
-        <a class="button" href="https://play.google.com/store/apps/dev?id=6956893893828289907" target="_blank" rel="noopener">Google Play ↗</a>
+      <div class="gallery">
+        <div class="screen-card"><img src="../../assets/aether-tv/aether_ps_1_home.png" alt="Tela inicial do Aether TV" loading="lazy"></div>
+        <div class="screen-card"><img src="../../assets/aether-tv/aether_ps_2_live.png" alt="Canais ao vivo e guia EPG no Aether TV" loading="lazy"></div>
+        <div class="screen-card"><img src="../../assets/aether-tv/aether_ps_3_movies.png" alt="Catálogo de filmes no Aether TV" loading="lazy"></div>
+        <div class="screen-card"><img src="../../assets/aether-tv/aether_ps_4_series.png" alt="Séries e animes no Aether TV" loading="lazy"></div>
       </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container app-detail">
-      <article class="panel">
-        <h2>Principais Recursos do Aether TV</h2>
-        <div class="feature-grid">
-          <div class="feature">
-            <strong>🎬 Reprodutor de Alta Performance</strong>
-            <p>ExoPlayer otimizado com escolha de decodificação por hardware ou software para reprodução estável e sem travamentos.</p>
-          </div>
-          <div class="feature">
-            <strong>📋 Guia EPG e Lembretes</strong>
-            <p>Acompanhe a grade de programação atual e ative alertas para ser avisado antes de seus programas favoritos começarem.</p>
-          </div>
-          <div class="feature">
-            <strong>📡 Transmissão para TV (Cast &amp; DLNA)</strong>
-            <p>Envie a reprodução do celular direto para Chromecast, Android TV e Smart TVs compatíveis na mesma rede Wi-Fi.</p>
-          </div>
-          <div class="feature">
-            <strong>⬇️ Downloads Offline</strong>
-            <p>Salve conteúdos compatíveis no aparelho para assistir quando estiver sem conexão com a internet.</p>
-          </div>
-          <div class="feature">
-            <strong>⭐ Minha Lista e Histórico Local</strong>
-            <p>Organize seus favoritos, crie seu perfil local com avatar e continue exatamente de onde parou — sem exigir cadastro.</p>
-          </div>
-          <div class="feature">
-            <strong>⚡ DNS sobre HTTPS (DoH) Integrado</strong>
-            <p>Alterne entre DNS do sistema, Google DNS, Cloudflare ou AdGuard para melhorar a velocidade e estabilidade.</p>
-          </div>
+  <section id="recursos">
+    <div class="container">
+      <div class="section-head">
+        <h2>Por que escolher o Aether TV?</h2>
+        <p>Desenvolvido para rodar liso, sem travamentos e respeitando a sua privacidade.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feat">
+          <div class="feat-icon">🚀</div>
+          <h3>Player Ultra-Rápido</h3>
+          <p>Escolha entre decodificação por hardware ou software e use DNS sobre HTTPS (Google, Cloudflare ou AdGuard) para carregamento ágil.</p>
         </div>
-      </article>
-
-      <aside class="panel">
-        <h2>Ficha Técnica</h2>
-        <ul class="fact-list">
-          <li><span>Aplicativo</span><strong>Aether TV</strong></li>
-          <li><span>Desenvolvedor</span><strong>Jackson Conceição da Silva (Silver's Apps)</strong></li>
-          <li><span>Pacote Android</span><strong>com.silvers.sensory</strong></li>
-          <li><span>Google Cast &amp; DLNA</span><strong>Integrado</strong></li>
-          <li><span>Downloads Offline</span><strong>Suportado</strong></li>
-          <li><span>DNS do Player</span><strong>DoH (Google, Cloudflare, AdGuard)</strong></li>
-          <li><span>Modelo</span><strong>100% Gratuito (com anúncios)</strong></li>
-          <li><span>Cadastro / Login</span><strong>Não exigido</strong></li>
-        </ul>
-
-        <div style="margin-top: 24px; display: grid; gap: 10px;">
-          <a class="button primary" style="width: 100%;" href="privacy.html">Ver Política de Privacidade</a>
+        <div class="feat">
+          <div class="feat-icon">⬇️</div>
+          <h3>Downloads Offline</h3>
+          <p>Baixe filmes e episódios de séries ou animes direto no aparelho para assistir em viagens ou sem internet.</p>
         </div>
-      </aside>
+        <div class="feat">
+          <div class="feat-icon">📡</div>
+          <h3>Chromecast &amp; DLNA</h3>
+          <p>Envie o vídeo do celular para sua TV grande com 1 toque usando Chromecast, Android TV ou Smart TVs compatíveis.</p>
+        </div>
+        <div class="feat">
+          <div class="feat-icon">📋</div>
+          <h3>Guia EPG + Lembretes</h3>
+          <p>Veja o que está passando agora em cada canal e receba avisos antes dos seus programas e jogos começarem.</p>
+        </div>
+        <div class="feat">
+          <div class="feat-icon">⭐</div>
+          <h3>Minha Lista e Histórico</h3>
+          <p>Salve seus filmes, séries e animes preferidos e retome qualquer reprodução exatamente de onde parou.</p>
+        </div>
+        <div class="feat">
+          <div class="feat-icon">🔒</div>
+          <h3>Privacidade sem Login</h3>
+          <p>Não precisa criar conta nem informar e-mail ou senha. Seu perfil, avatar e favoritos ficam salvos localmente no seu aparelho.</p>
+        </div>
+      </div>
     </div>
   </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="section-head">
+        <h2>Perguntas Frequentes</h2>
+      </div>
+      <div class="faq-grid">
+        <div class="faq">
+          <h3>O Aether TV é realmente gratuito?</h3>
+          <p>Sim! O aplicativo é 100% gratuito na Google Play Store, mantido por anúncios sem necessidade de assinatura ou cartão de crédito.</p>
+        </div>
+        <div class="faq">
+          <h3>Preciso criar conta ou fazer login?</h3>
+          <p>Não. Basta instalar, escolher seu apelido/avatar local e começar a usar imediatamente.</p>
+        </div>
+        <div class="faq">
+          <h3>Funciona na Smart TV ou Chromecast?</h3>
+          <p>Sim! Você pode transmitir filmes, séries, animes e canais ao vivo do celular direto para Chromecast, Android TV e Smart TVs com DLNA.</p>
+        </div>
+        <div class="faq">
+          <h3>Posso assistir sem internet?</h3>
+          <p>Sim! Use o botão de Download Offline nos filmes e episódios compatíveis para assistir quando estiver offline.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="cta-box">
+      <h2>Pronto para assistir grátis agora?</h2>
+      <p>Baixe o <strong>Aether TV</strong> na Google Play Store e tenha filmes, séries, animes e TV ao vivo na palma da mão.</p>
+      <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.silvers.sensory" target="_blank" rel="noopener">
+        ▶ Instalar Aether TV Grátis
+      </a>
+    </div>
+  </div>
 </main>
 
-<footer class="footer">
-  <div class="container footer-grid">
+<footer>
+  <div class="container foot">
     <div>
-      <strong>Aether TV: Player e Guia EPG</strong><br>
-      © <span data-year>2026</span> Aether TV • Jackson Conceição da Silva. Todos os direitos reservados.
+      <strong>Aether TV</strong> • Filmes, Séries, Animes e TV ao Vivo Grátis<br>
+      © 2026 Jackson Conceição da Silva (Silver's Apps). Todos os direitos reservados.
     </div>
-    <div class="footer-links">
-      <a href="./">Aplicativo</a>
-      <a href="privacy.html">Privacidade</a>
+    <div class="foot-links">
+      <a href="../">Outros Apps</a>
+      <a href="privacy.html">Política de Privacidade</a>
       <a href="mailto:jackson.dev.silva@gmail.com">Contato</a>
     </div>
   </div>
 </footer>
+
 </body>
 </html>
