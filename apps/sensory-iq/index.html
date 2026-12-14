@@ -3,117 +3,150 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Sensory IQ: Reflex & Rhythm. 6 minigames de reflexo, audição, visão e ritmo com placares globais e modo offline.">
   <title>Sensory IQ: Reflex & Rhythm - Seilvers Apps</title>
+  <meta name="description" content="Sensory IQ: Reflex & Rhythm. 6 minigames de reflexo, audição, visão e ritmo com placares globais e modo offline.">
+  <link rel="canonical" href="https://silversdev.space/apps/sensory-iq/">
   <link rel="icon" href="../../assets/silvers-play-brand.png">
-  <link rel="stylesheet" href="../../assets/site.css">
-  <script src="../../assets/site.js" defer></script>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sensory IQ: Reflex & Rhythm - Seilvers Apps">
+  <meta property="og:description" content="Sensory IQ: Reflex & Rhythm. 6 minigames de reflexo, audição, visão e ritmo com placares globais e modo offline.">
+  <meta property="og:url" content="https://silversdev.space/apps/sensory-iq/">
+  <style>
+    :root { --bg:#060b18; --card:rgba(17,27,52,.78); --border:rgba(96,165,250,.22); --text:#f1f5f9; --muted:#94a3b8; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body {
+      font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+      background:
+        radial-gradient(900px 500px at 15% -5%, rgba(56,189,248,.22), transparent 60%),
+        radial-gradient(800px 520px at 88% 10%, rgba(99,102,241,.2), transparent 60%),
+        var(--bg);
+      color:var(--text); line-height:1.6; overflow-x:hidden;
+    }
+    a { color:inherit; text-decoration:none; }
+    .container { max-width:1120px; margin:0 auto; padding:0 20px; }
+    header { position:sticky; top:0; z-index:40; backdrop-filter:blur(14px); background:rgba(6,11,24,.78); border-bottom:1px solid rgba(148,163,184,.12); }
+    .nav { display:flex; align-items:center; justify-content:space-between; height:70px; gap:16px; }
+    .brand { display:flex; align-items:center; gap:12px; font-weight:800; font-size:1.12rem; }
+    .brand img { width:40px; height:40px; border-radius:12px; box-shadow:0 6px 18px rgba(56,189,248,.28); object-fit:cover; }
+    .nav-links { display:flex; align-items:center; gap:22px; font-size:.95rem; color:var(--muted); }
+    .nav-links a:hover { color:#fff; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:13px 24px; border-radius:999px; font-weight:700; font-size:.96rem; transition:transform .18s ease, box-shadow .18s ease; border:1px solid transparent; }
+    .btn-primary { background:linear-gradient(135deg,#38bdf8,#2563eb); color:#fff; box-shadow:0 12px 30px rgba(37,99,235,.42); }
+    .btn-primary:hover { transform:translateY(-2px); box-shadow:0 16px 36px rgba(56,189,248,.5); }
+    .btn-ghost { background:rgba(255,255,255,.05); border-color:var(--border); color:#e2e8f0; }
+    .btn-ghost:hover { background:rgba(56,189,248,.12); border-color:rgba(56,189,248,.5); }
+    .btn-sm { padding:9px 18px; font-size:.9rem; }
+    .hero { padding:68px 0 44px; }
+    .hero-box { display:grid; grid-template-columns:1.25fr .75fr; gap:36px; align-items:center; }
+    .pill { display:inline-flex; align-items:center; gap:8px; padding:6px 14px; border-radius:999px; background:rgba(56,189,248,.12); border:1px solid rgba(56,189,248,.35); color:#7dd3fc; font-size:.84rem; font-weight:700; margin-bottom:16px; }
+    h1 { font-size:clamp(2rem,4.2vw,3.2rem); line-height:1.12; font-weight:900; letter-spacing:-.02em; margin-bottom:16px; }
+    .gradient-text { background:linear-gradient(95deg,#7dd3fc,#38bdf8 45%,#818cf8); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .lead { font-size:1.06rem; color:#cbd5e1; max-width:600px; margin-bottom:26px; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:14px; }
+    .hero-card { background:var(--card); border:1px solid var(--border); border-radius:26px; padding:26px; text-align:center; box-shadow:0 24px 60px rgba(0,0,0,.5); }
+    .hero-card img { width:96px; height:96px; border-radius:24px; margin-bottom:14px; box-shadow:0 12px 30px rgba(56,189,248,.28); object-fit:cover; }
+    .hero-card h2 { font-size:1.25rem; margin-bottom:8px; }
+    .hero-card p { color:var(--muted); font-size:.92rem; margin-bottom:18px; }
+    section { padding:40px 0; }
+    .section-head { text-align:center; max-width:660px; margin:0 auto 30px; }
+    .section-head h2 { font-size:clamp(1.6rem,3vw,2.2rem); font-weight:800; margin-bottom:8px; }
+    .features-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .feat { background:var(--card); border:1px solid var(--border); border-radius:22px; padding:22px; }
+    .feat h3 { font-size:1.05rem; margin-bottom:8px; color:#e0f2fe; }
+    .feat p { color:var(--muted); font-size:.94rem; }
+    .facts-panel { background:var(--card); border:1px solid var(--border); border-radius:24px; padding:26px; margin-top:24px; }
+    .facts-panel h2 { font-size:1.3rem; margin-bottom:14px; }
+    .fact-list { list-style:none; display:grid; grid-template-columns:repeat(2,1fr); gap:12px 24px; }
+    .fact-list li { display:flex; justify-content:space-between; gap:12px; padding:10px 0; border-bottom:1px solid rgba(148,163,184,.14); font-size:.94rem; }
+    .fact-list span { color:var(--muted); }
+    .cta-box { background:linear-gradient(135deg,rgba(14,165,233,.18),rgba(99,102,241,.18)); border:1px solid rgba(56,189,248,.35); border-radius:28px; padding:44px 24px; text-align:center; margin:24px 0 40px; }
+    .cta-box h2 { font-size:clamp(1.6rem,3vw,2.2rem); margin-bottom:10px; }
+    .cta-box p { color:#cbd5e1; max-width:560px; margin:0 auto 24px; }
+    footer { border-top:1px solid rgba(148,163,184,.14); padding:30px 0 42px; color:var(--muted); font-size:.9rem; }
+    .foot { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; }
+    .foot-links { display:flex; gap:18px; }
+    .foot-links a:hover { color:#fff; }
+    @media (max-width:900px) {
+      .hero-box, .features-grid, .fact-list { grid-template-columns:1fr; }
+      .nav-links { display:none; }
+    }
+  </style>
 </head>
 <body>
-<header class="site-header">
+<header>
   <div class="container nav">
-    <a class="brand" href="../../">
-      <img class="brand-mark" src="../../assets/silvers-play-brand.png" alt="Seilvers Apps">
-      <span>Seilvers Apps<small>Sensory IQ</small></span>
+    <a class="brand" href="./">
+      <img src="../../assets/silvers-play-brand.png" alt="Ícone Seilvers Apps">
+      <span>Seilvers Apps</span>
     </a>
     <nav class="nav-links">
-      <a href="../../">Início</a>
-      <a href="../../#apps">Apps</a>
+      <a href="../">Todos os Apps</a>
+      <a href="#recursos">Recursos</a>
       <a href="privacy.html">Privacidade</a>
-      <a href="terms.html">Termos</a>
-      <a href="mailto:jackson.dev.silva@gmail.com">Suporte</a>
+      <a href="mailto:jackson.dev.silva@gmail.com">Contato</a>
     </nav>
-    <button class="icon-button" data-theme-toggle type="button" aria-label="Alternar tema">🌗</button>
+    <a class="btn btn-primary btn-sm" href="https://play.google.com/store/apps/details?id=com.silvers.sensory" target="_blank" rel="noopener">▶ Baixar na Play Store</a>
   </div>
 </header>
-
 <main>
-  <section class="page-hero">
-    <div class="container">
-      <div class="breadcrumbs"><a href="../../">Início</a><span>&gt;</span><a href="../../#apps">Apps</a><span>&gt;</span>Sensory IQ</div>
-      <span class="eyebrow">Arcade + Habilidade Mental</span>
-      <h1>Treine seus sentidos e alcance o <span class="gradient-text">topo mundial.</span></h1>
-      <p class="lead">6 minigames ultrarrápidos projetados para desafiar seu tempo de resposta, visão de cores, audição de tons, ritmo, proporção e senso de tempo. Jogue offline ou dispute placares globais.</p>
-      <div class="actions">
-        <a class="button primary" href="https://play.google.com/store/apps/details?id=com.silvers.sensory" target="_blank" rel="noopener">Google Play ↗</a>
-        <a class="button" href="privacy.html">Política de privacidade</a>
-        <a class="button" href="terms.html">Termos de uso</a>
+  <section class="hero">
+    <div class="container hero-box">
+      <div>
+        <span class="pill">⚡ Arcade + Habilidade Mental</span>
+        <h1>Treine seus sentidos e alcance o <span class="gradient-text">topo mundial.</span></h1>
+        <p class="lead">6 minigames ultrarrápidos projetados para desafiar seu tempo de resposta, visão de cores, audição de tons, ritmo, proporção e senso de tempo. Jogue offline ou dispute placares globais.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.silvers.sensory" target="_blank" rel="noopener">▶ Baixar Grátis na Google Play</a>
+          <a class="btn btn-ghost" href="privacy.html">Política de Privacidade</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <img src="../../assets/silvers-play-brand.png" alt="Seilvers Apps">
+        <h2>Seilvers Apps</h2>
+        <p>Aplicativo oficial desenvolvido por Silver's Apps para Android.</p>
+        <a class="btn btn-primary btn-sm" style="width:100%" href="https://play.google.com/store/apps/details?id=com.silvers.sensory" target="_blank" rel="noopener">Instalar Agora ↗</a>
       </div>
     </div>
   </section>
-
-  <section class="section">
-    <div class="container app-detail">
-      <article class="panel">
-        <h2>6 Modos de Jogo Eletrizantes</h2>
-        <div class="feature-grid">
-          <div class="feature">
-            <strong>⚡ Speed Blitz</strong>
-            <p>Reaja em milissegundos contra o cronômetro para medir seu tempo de resposta bruto no padrão pro-gamer.</p>
-          </div>
-          <div class="feature">
-            <strong>🎨 Color Match</strong>
-            <p>Identifique a tonalidade correta na roda de cores sob forte pressão temporal.</p>
-          </div>
-          <div class="feature">
-            <strong>🎵 Pitch Master</strong>
-            <p>Ouça frequências sonoras puras geradas em tempo real e calibre o tom exato de ouvido.</p>
-          </div>
-          <div class="feature">
-            <strong>🥁 Beat Rhythm</strong>
-            <p>Acompanhe o andamento musical e reproduza batidas com sincronia de toque arcade.</p>
-          </div>
-          <div class="feature">
-            <strong>📐 Shape Accuracy</strong>
-            <p>Ajuste vértices e simetrias geométricas para atingir a maior pontuação de precisão visual.</p>
-          </div>
-          <div class="feature">
-            <strong>⏱️ Time Perfection</strong>
-            <p>Calcule o intervalo mental de tempo e pare o cronômetro sem olhar para o visor.</p>
-          </div>
-        </div>
-
-        <h2 style="margin-top: 36px;">Destaques do Jogo</h2>
-        <div class="feature-grid">
-          <div class="feature">
-            <strong>🏆 Google Play Games</strong>
-            <p>7 placares oficiais sincronizados na nuvem para você competir com jogadores do mundo todo.</p>
-          </div>
-          <div class="feature">
-            <strong>📴 100% Jogável Offline</strong>
-            <p>Todos os modos funcionam sem conexão com a internet, com recordes e estatísticas locais.</p>
-          </div>
-          <div class="feature">
-            <strong>💎 Sensação Arcade &amp; Háptica</strong>
-            <p>Áudio procedural de baixa latência, resposta de vibração tátil e visual Cyber Dark imersivo.</p>
-          </div>
-        </div>
-      </article>
-
-      <aside class="panel">
-        <h2>Ficha Técnica</h2>
-        <ul class="fact-list">
-          <li><span>Pacote Android</span><strong>com.silvers.sensory</strong></li>
-          <li><span>Classificação</span><strong>Livre / Para toda a família</strong></li>
-          <li><span>Categoria</span><strong>Jogos / Arcade / Habilidade</strong></li>
-          <li><span>Plataforma</span><strong>Android 7.0+ (Nativo)</strong></li>
-          <li><span>Desenvolvedor</span><strong>Silver's / Jackson Silva</strong></li>
-        </ul>
-        <p class="notice">Sem compras predatórias, sem chat de terceiros e totalmente seguro para todas as idades.</p>
-      </aside>
+  <section id="recursos">
+    <div class="container">
+      <div class="section-head">
+        <h2>Principais Recursos</h2>
+      </div>
+      <div class="features-grid">
+        <div class="feat"><h3>⚡ Speed Blitz</h3><p>Reaja em milissegundos contra o cronômetro para medir seu tempo de resposta bruto no padrão pro-gamer.</p></div>
+        <div class="feat"><h3>🎨 Color Match</h3><p>Identifique a tonalidade correta na roda de cores sob forte pressão temporal.</p></div>
+        <div class="feat"><h3>🎵 Pitch Master</h3><p>Ouça frequências sonoras puras geradas em tempo real e calibre o tom exato de ouvido.</p></div>
+        <div class="feat"><h3>🥁 Beat Rhythm</h3><p>Acompanhe o andamento musical e reproduza batidas com sincronia de toque arcade.</p></div>
+        <div class="feat"><h3>📐 Shape Accuracy</h3><p>Ajuste vértices e simetrias geométricas para atingir a maior pontuação de precisão visual.</p></div>
+        <div class="feat"><h3>⏱️ Time Perfection</h3><p>Calcule o intervalo mental de tempo e pare o cronômetro sem olhar para o visor.</p></div>
+        <div class="feat"><h3>🏆 Google Play Games</h3><p>7 placares oficiais sincronizados na nuvem para você competir com jogadores do mundo todo.</p></div>
+        <div class="feat"><h3>📴 100% Jogável Offline</h3><p>Todos os modos funcionam sem conexão com a internet, com recordes e estatísticas locais.</p></div>
+        <div class="feat"><h3>💎 Sensação Arcade &amp; Háptica</h3><p>Áudio procedural de baixa latência, resposta de vibração tátil e visual Cyber Dark imersivo.</p></div>
+      </div>
+      <div class="facts-panel"><h2>Ficha Técnica</h2><ul class="fact-list"><li><span>Pacote Android</span><strong>com.silvers.sensory</strong></li>
+<li><span>Classificação</span><strong>Livre / Para toda a família</strong></li>
+<li><span>Categoria</span><strong>Jogos / Arcade / Habilidade</strong></li>
+<li><span>Plataforma</span><strong>Android 7.0+ (Nativo)</strong></li>
+<li><span>Desenvolvedor</span><strong>Silver's / Jackson Silva</strong></li>
+</ul></div>
     </div>
   </section>
-</main>
-
-<footer class="footer">
-  <div class="container footer-grid">
-    <div>
-      <strong>Sensory IQ</strong><br>
-      © <span data-year></span> Silver's • Jackson Silva. Todos os direitos reservados.
+  <div class="container">
+    <div class="cta-box">
+      <h2>Experimente o Seilvers Apps agora mesmo</h2>
+      <p>Baixe gratuitamente na Google Play Store e aproveite todos os recursos no seu Android.</p>
+      <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.silvers.sensory" target="_blank" rel="noopener">▶ Instalar Seilvers Apps</a>
     </div>
-    <div class="footer-links">
-      <a href="privacy.html">Privacidade &amp; Proteção Infantil</a>
-      <a href="terms.html">Termos de Uso</a>
+  </div>
+</main>
+<footer>
+  <div class="container foot">
+    <div><strong>Seilvers Apps</strong> • © 2026 Jackson Conceição da Silva (Silver's Apps). Todos os direitos reservados.</div>
+    <div class="foot-links">
+      <a href="../">Outros Apps</a>
+      <a href="privacy.html">Privacidade</a>
       <a href="mailto:jackson.dev.silva@gmail.com">Contato</a>
     </div>
   </div>

@@ -2,105 +2,146 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="BR TV Gratis reúne busca de canais e programas, categorias, favoritos, programação quando disponível e reprodução em telas compatíveis.">
-  <meta name="robots" content="index,follow">
-  <link rel="canonical" href="https://silversdev.space/apps/ciclo-21/">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="BR TV Gratis — Seilvers Apps">
-  <meta property="og:description" content="Encontre canais e programas, organize favoritos e assista em telas compatíveis com o BR TV Gratis.">
-  <meta property="og:image" content="https://silversdev.space/apps/ciclo-21/media/feature-graphic.png">
-  <meta property="og:url" content="https://silversdev.space/apps/ciclo-21/">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>BR TV Gratis — TV e programação | Seilvers Apps</title>
+  <meta name="description" content="BR TV Gratis reúne busca de canais e programas, categorias, favoritos, programação quando disponível e reprodução em telas compatíveis.">
+  <link rel="canonical" href="https://silversdev.space/apps/ciclo-21/">
   <link rel="icon" href="../../assets/app-icons/br-tv.png">
-  <link rel="stylesheet" href="../../assets/site.css">
-  <script src="../../assets/site.js" defer></script>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="BR TV Gratis — TV e programação | Seilvers Apps">
+  <meta property="og:description" content="BR TV Gratis reúne busca de canais e programas, categorias, favoritos, programação quando disponível e reprodução em telas compatíveis.">
+  <meta property="og:url" content="https://silversdev.space/apps/ciclo-21/">
   <style>
-    .brtv-hero { background: radial-gradient(ellipse at 80% 18%, rgba(0,151,57,.16), transparent 34rem), radial-gradient(ellipse at 92% 28%, rgba(0,39,118,.16), transparent 30rem); }
-    .brtv-mark { width: 76px; height: 76px; border-radius: 22px; box-shadow: var(--shadow); }
-    .brtv-screens { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; align-items:start; }
-    .brtv-screens figure { margin:0; padding:10px; border:1px solid var(--line); border-radius:22px; background:var(--surface-solid); box-shadow:var(--shadow); }
-    .brtv-screens img { display:block; width:100%; height:auto; border-radius:15px; }
-    .brtv-screens figcaption { padding:10px 4px 2px; color:var(--muted); font-size:13px; font-weight:700; }
-    .brtv-note { color:var(--muted); font-size:14px; }
-    .brtv-feature-image { display:block; width:min(100%,1024px); margin:20px auto 0; border:1px solid var(--line); border-radius:22px; }
-    @media(max-width:860px){.brtv-screens{grid-template-columns:repeat(2,minmax(0,1fr));}}
-    @media(max-width:520px){.brtv-screens{grid-template-columns:1fr 1fr;gap:9px}.brtv-screens figure{padding:6px;border-radius:15px}.brtv-screens img{border-radius:10px}}
+    :root { --bg:#060b18; --card:rgba(17,27,52,.78); --border:rgba(96,165,250,.22); --text:#f1f5f9; --muted:#94a3b8; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body {
+      font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+      background:
+        radial-gradient(900px 500px at 15% -5%, rgba(56,189,248,.22), transparent 60%),
+        radial-gradient(800px 520px at 88% 10%, rgba(99,102,241,.2), transparent 60%),
+        var(--bg);
+      color:var(--text); line-height:1.6; overflow-x:hidden;
+    }
+    a { color:inherit; text-decoration:none; }
+    .container { max-width:1120px; margin:0 auto; padding:0 20px; }
+    header { position:sticky; top:0; z-index:40; backdrop-filter:blur(14px); background:rgba(6,11,24,.78); border-bottom:1px solid rgba(148,163,184,.12); }
+    .nav { display:flex; align-items:center; justify-content:space-between; height:70px; gap:16px; }
+    .brand { display:flex; align-items:center; gap:12px; font-weight:800; font-size:1.12rem; }
+    .brand img { width:40px; height:40px; border-radius:12px; box-shadow:0 6px 18px rgba(56,189,248,.28); object-fit:cover; }
+    .nav-links { display:flex; align-items:center; gap:22px; font-size:.95rem; color:var(--muted); }
+    .nav-links a:hover { color:#fff; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:13px 24px; border-radius:999px; font-weight:700; font-size:.96rem; transition:transform .18s ease, box-shadow .18s ease; border:1px solid transparent; }
+    .btn-primary { background:linear-gradient(135deg,#38bdf8,#2563eb); color:#fff; box-shadow:0 12px 30px rgba(37,99,235,.42); }
+    .btn-primary:hover { transform:translateY(-2px); box-shadow:0 16px 36px rgba(56,189,248,.5); }
+    .btn-ghost { background:rgba(255,255,255,.05); border-color:var(--border); color:#e2e8f0; }
+    .btn-ghost:hover { background:rgba(56,189,248,.12); border-color:rgba(56,189,248,.5); }
+    .btn-sm { padding:9px 18px; font-size:.9rem; }
+    .hero { padding:68px 0 44px; }
+    .hero-box { display:grid; grid-template-columns:1.25fr .75fr; gap:36px; align-items:center; }
+    .pill { display:inline-flex; align-items:center; gap:8px; padding:6px 14px; border-radius:999px; background:rgba(56,189,248,.12); border:1px solid rgba(56,189,248,.35); color:#7dd3fc; font-size:.84rem; font-weight:700; margin-bottom:16px; }
+    h1 { font-size:clamp(2rem,4.2vw,3.2rem); line-height:1.12; font-weight:900; letter-spacing:-.02em; margin-bottom:16px; }
+    .gradient-text { background:linear-gradient(95deg,#7dd3fc,#38bdf8 45%,#818cf8); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .lead { font-size:1.06rem; color:#cbd5e1; max-width:600px; margin-bottom:26px; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:14px; }
+    .hero-card { background:var(--card); border:1px solid var(--border); border-radius:26px; padding:26px; text-align:center; box-shadow:0 24px 60px rgba(0,0,0,.5); }
+    .hero-card img { width:96px; height:96px; border-radius:24px; margin-bottom:14px; box-shadow:0 12px 30px rgba(56,189,248,.28); object-fit:cover; }
+    .hero-card h2 { font-size:1.25rem; margin-bottom:8px; }
+    .hero-card p { color:var(--muted); font-size:.92rem; margin-bottom:18px; }
+    section { padding:40px 0; }
+    .section-head { text-align:center; max-width:660px; margin:0 auto 30px; }
+    .section-head h2 { font-size:clamp(1.6rem,3vw,2.2rem); font-weight:800; margin-bottom:8px; }
+    .features-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .feat { background:var(--card); border:1px solid var(--border); border-radius:22px; padding:22px; }
+    .feat h3 { font-size:1.05rem; margin-bottom:8px; color:#e0f2fe; }
+    .feat p { color:var(--muted); font-size:.94rem; }
+    .facts-panel { background:var(--card); border:1px solid var(--border); border-radius:24px; padding:26px; margin-top:24px; }
+    .facts-panel h2 { font-size:1.3rem; margin-bottom:14px; }
+    .fact-list { list-style:none; display:grid; grid-template-columns:repeat(2,1fr); gap:12px 24px; }
+    .fact-list li { display:flex; justify-content:space-between; gap:12px; padding:10px 0; border-bottom:1px solid rgba(148,163,184,.14); font-size:.94rem; }
+    .fact-list span { color:var(--muted); }
+    .cta-box { background:linear-gradient(135deg,rgba(14,165,233,.18),rgba(99,102,241,.18)); border:1px solid rgba(56,189,248,.35); border-radius:28px; padding:44px 24px; text-align:center; margin:24px 0 40px; }
+    .cta-box h2 { font-size:clamp(1.6rem,3vw,2.2rem); margin-bottom:10px; }
+    .cta-box p { color:#cbd5e1; max-width:560px; margin:0 auto 24px; }
+    footer { border-top:1px solid rgba(148,163,184,.14); padding:30px 0 42px; color:var(--muted); font-size:.9rem; }
+    .foot { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; }
+    .foot-links { display:flex; gap:18px; }
+    .foot-links a:hover { color:#fff; }
+    @media (max-width:900px) {
+      .hero-box, .features-grid, .fact-list { grid-template-columns:1fr; }
+      .nav-links { display:none; }
+    }
   </style>
 </head>
 <body>
-<header class="site-header">
+<header>
   <div class="container nav">
-    <a class="brand" href="../../"><img class="brand-mark brtv-mark" src="../../assets/app-icons/br-tv.png" alt="Ícone BR TV Gratis"><span>Seilvers Apps<small>BR TV Gratis</small></span></a>
-    <nav class="nav-links" aria-label="Navegação principal">
-      <a href="../../">Início</a><a aria-current="page" href="./">Aplicativo</a><a href="privacy.html">Privacidade</a><a href="terms.html">Termos</a>
+    <a class="brand" href="./">
+      <img src="../../assets/app-icons/br-tv.png" alt="Ícone Seilvers Apps">
+      <span>Seilvers Apps</span>
+    </a>
+    <nav class="nav-links">
+      <a href="../">Todos os Apps</a>
+      <a href="#recursos">Recursos</a>
+      <a href="privacy.html">Privacidade</a>
+      <a href="mailto:jackson.dev.silva@gmail.com">Contato</a>
     </nav>
-    <button class="icon-button" data-theme-toggle type="button" aria-label="Alternar tema">🌓</button>
+    <a class="btn btn-primary btn-sm" href="https://play.google.com/store/apps/details?id=com.ciclo21.app" target="_blank" rel="noopener">▶ Baixar na Play Store</a>
   </div>
 </header>
 <main>
-  <section class="hero brtv-hero">
-    <div class="container hero-grid">
+  <section class="hero">
+    <div class="container hero-box">
       <div>
-        <div class="breadcrumbs"><a href="../../">Início</a><span>›</span><a href="../../#apps">Aplicativos</a><span>›</span>BR TV Gratis</div>
-        <span class="eyebrow">Entretenimento para Android</span>
+        <span class="pill">⚡ Entretenimento para Android</span>
         <h1>Seu próximo programa, <span class="gradient-text">mais fácil de encontrar.</span></h1>
         <p class="lead">Encontre canais e programas, explore categorias, salve favoritos e assista no celular ou em dispositivos compatíveis.</p>
-        <div class="actions">
-          <a class="button primary" href="https://play.google.com/store/apps/details?id=com.ciclo21.app" target="_blank" rel="noopener">Ver no Google Play ↗</a>
-          <a class="button" href="privacy.html">Política de privacidade</a>
-          <a class="button" href="terms.html">Termos de uso</a>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.ciclo21.app" target="_blank" rel="noopener">▶ Baixar Grátis na Google Play</a>
+          <a class="btn btn-ghost" href="privacy.html">Política de Privacidade</a>
         </div>
-        <div class="hero-facts"><span><strong>Busca</strong> por canal e programa</span><span><strong>Favoritos</strong> no dispositivo</span><span><strong>Google Cast</strong> compatível</span></div>
       </div>
-      <div class="hero-card" style="display:grid;place-items:center;min-height:300px">
-        <img src="../../assets/app-icons/br-tv.png" alt="Ícone do BR TV Gratis" style="width:min(58%,220px);border-radius:28%;box-shadow:var(--shadow)">
+      <div class="hero-card">
+        <img src="../../assets/app-icons/br-tv.png" alt="Seilvers Apps">
+        <h2>Seilvers Apps</h2>
+        <p>Aplicativo oficial desenvolvido por Silver's Apps para Android.</p>
+        <a class="btn btn-primary btn-sm" style="width:100%" href="https://play.google.com/store/apps/details?id=com.ciclo21.app" target="_blank" rel="noopener">Instalar Agora ↗</a>
       </div>
     </div>
   </section>
-
-  <section class="section">
+  <section id="recursos">
     <div class="container">
-      <div class="section-head"><div><span class="feature-kicker">FEITO PARA DESCOBRIR</span><h2>Recursos do BR TV</h2></div><p>Uma interface direta para procurar conteúdo, organizar sua lista e iniciar a reprodução.</p></div>
-      <div class="feature-grid">
-        <article class="feature"><strong>Busca integrada</strong><p>Pesquise canais e programas pelo nome e encontre resultados no catálogo disponível.</p></article>
-        <article class="feature"><strong>Categorias e destaques</strong><p>Navegue por seções e veja sugestões destacadas na tela inicial.</p></article>
-        <article class="feature"><strong>Favoritos no aparelho</strong><p>Marque canais para acessá-los com mais facilidade. A seleção fica salva localmente no dispositivo.</p></article>
-        <article class="feature"><strong>Informações de programação</strong><p>Consulte o programa atual e o próximo quando esses dados estiverem disponíveis.</p></article>
-        <article class="feature"><strong>Reprodução e transmissão</strong><p>Use o player integrado e, quando houver um dispositivo compatível, transmita pelo Google Cast.</p></article>
-        <article class="feature"><strong>Lista atualizada</strong><p>Atualize o catálogo pela tela inicial. A disponibilidade dos links depende das fontes externas.</p></article>
+      <div class="section-head">
+        <h2>Principais Recursos</h2>
       </div>
-    </div>
-  </section>
-
-  <section class="section alt">
-    <div class="container">
-      <div class="section-head"><div><span class="feature-kicker">CONHEÇA A INTERFACE</span><h2>Uma tela para cada jeito de assistir</h2></div><p>Capturas do app em uso, com logotipos de canais desfocados.</p></div>
-      <div class="brtv-screens">
-        <figure><img src="media/01-inicio-brtv.png" alt="Tela inicial do BR TV, com a área de destaque e canais"><figcaption>Tela inicial</figcaption></figure>
-        <figure><img src="media/02-categorias-brtv.png" alt="Categorias e catálogo do BR TV"><figcaption>Catálogo e categorias</figcaption></figure>
-        <figure><img src="media/03-busca-brtv.png" alt="Lista de favoritos no BR TV"><figcaption>Seus favoritos</figcaption></figure>
-        <figure><img src="media/04-mais-canais-brtv.png" alt="Exploração de categorias e conteúdo no BR TV"><figcaption>Explore o catálogo</figcaption></figure>
+      <div class="features-grid">
+        <div class="feat"><h3>⚡ Rápido e Leve</h3><p>BR TV Gratis reúne busca de canais e programas, categorias, favoritos, programação quando disponível e reprodução em telas compatíveis.</p></div>
       </div>
-      <p class="brtv-note">As capturas mostram a interface real. A disponibilidade de canais, links e dados de programação pode mudar conforme as fontes externas.</p>
+      <div class="facts-panel"><h2>Ficha Técnica</h2><ul class="fact-list"><li><span>Nome</span><strong>BR TV Gratis</strong></li>
+<li><span>Plataforma</span><strong>Android</strong></li>
+<li><span>Pacote</span><strong>com.ciclo21.app</strong></li>
+<li><span>Desenvolvedor</span><strong>Jackson Silva</strong></li>
+<li><span>Contato</span><strong><a href="mailto:jackson.dev.silva@gmail.com">E-mail de suporte</a></strong></li>
+</ul></div>
     </div>
   </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="section-head"><div><span class="feature-kicker">BR TV GRATIS</span><h2>Programação ao vivo na palma da mão</h2></div><p>Instale o BR TV e explore os recursos disponíveis no seu dispositivo Android.</p></div>
-      <img class="brtv-feature-image" src="media/feature-graphic.png" alt="Arte do BR TV: canais ao vivo e programação">
-      <div class="actions" style="justify-content:center"><a class="button primary" href="https://play.google.com/store/apps/details?id=com.ciclo21.app" target="_blank" rel="noopener">Abrir página no Google Play ↗</a></div>
+  <div class="container">
+    <div class="cta-box">
+      <h2>Experimente o Seilvers Apps agora mesmo</h2>
+      <p>Baixe gratuitamente na Google Play Store e aproveite todos os recursos no seu Android.</p>
+      <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.ciclo21.app" target="_blank" rel="noopener">▶ Instalar Seilvers Apps</a>
     </div>
-  </section>
-
-  <section class="section alt">
-    <div class="container policy-content">
-      <article class="policy-card"><h2>Como o conteúdo funciona</h2><p>O BR TV é um catálogo e reprodutor: ele consulta links e informações de programação fornecidos por fontes externas e não hospeda os vídeos. A reprodução depende da disponibilidade dos links, da conexão e das condições dos serviços de terceiros.</p><p>Use o app somente para acessar conteúdo que você tem autorização para assistir. Para dúvidas ou solicitações relacionadas a conteúdo, fale com o desenvolvedor pelo e-mail abaixo.</p></article>
-      <article class="policy-card"><h2>Informações do aplicativo</h2><ul class="fact-list"><li><span>Nome</span><strong>BR TV Gratis</strong></li><li><span>Plataforma</span><strong>Android</strong></li><li><span>Pacote</span><strong>com.ciclo21.app</strong></li><li><span>Desenvolvedor</span><strong>Jackson Silva</strong></li><li><span>Contato</span><strong><a href="mailto:jackson.dev.silva@gmail.com">E-mail de suporte</a></strong></li></ul><p class="brtv-note">O aplicativo contém publicidade. Veja como os dados são tratados na <a href="privacy.html">Política de Privacidade</a>.</p></article>
-    </div>
-  </section>
+  </div>
 </main>
-<footer class="footer"><div class="container footer-grid"><div><strong>BR TV Gratis</strong><br>© <span data-year>2026</span> Jackson Silva · Seilvers Apps</div><div class="footer-links"><a href="./">Aplicativo</a><a href="privacy.html">Privacidade</a><a href="terms.html">Termos de uso</a><a href="mailto:jackson.dev.silva@gmail.com">Contato</a></div></div></footer>
+<footer>
+  <div class="container foot">
+    <div><strong>Seilvers Apps</strong> • © 2026 Jackson Conceição da Silva (Silver's Apps). Todos os direitos reservados.</div>
+    <div class="foot-links">
+      <a href="../">Outros Apps</a>
+      <a href="privacy.html">Privacidade</a>
+      <a href="mailto:jackson.dev.silva@gmail.com">Contato</a>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

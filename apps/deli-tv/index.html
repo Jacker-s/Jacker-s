@@ -3,152 +3,158 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Deli TV: Canais e TV Grátis — Aplicativo Oficial | Silver's Apps</title>
   <meta name="description" content="Deli TV: Canais e TV Grátis. Assista a canais de TV ao vivo, sinal aberto, jornalismo, esportes e desenhos infantis em HD no seu celular e na Smart TV com guia EPG completo.">
   <link rel="canonical" href="https://silversdev.space/apps/deli-tv/">
-  <title>Deli TV: Canais e TV Grátis — Aplicativo Oficial | Silver's Apps</title>
   <link rel="icon" href="../../assets/app-icons/deli-tv-play.png">
-  <link rel="stylesheet" href="../../assets/site.css">
-  <script src="../../assets/site.js" defer></script>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Deli TV: Canais e TV Grátis — Aplicativo Oficial | Silver's Apps">
+  <meta property="og:description" content="Deli TV: Canais e TV Grátis. Assista a canais de TV ao vivo, sinal aberto, jornalismo, esportes e desenhos infantis em HD no seu celular e na Smart TV com guia EPG completo.">
+  <meta property="og:url" content="https://silversdev.space/apps/deli-tv/">
+  <style>
+    :root { --bg:#060b18; --card:rgba(17,27,52,.78); --border:rgba(96,165,250,.22); --text:#f1f5f9; --muted:#94a3b8; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body {
+      font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+      background:
+        radial-gradient(900px 500px at 15% -5%, rgba(56,189,248,.22), transparent 60%),
+        radial-gradient(800px 520px at 88% 10%, rgba(99,102,241,.2), transparent 60%),
+        var(--bg);
+      color:var(--text); line-height:1.6; overflow-x:hidden;
+    }
+    a { color:inherit; text-decoration:none; }
+    .container { max-width:1120px; margin:0 auto; padding:0 20px; }
+    header { position:sticky; top:0; z-index:40; backdrop-filter:blur(14px); background:rgba(6,11,24,.78); border-bottom:1px solid rgba(148,163,184,.12); }
+    .nav { display:flex; align-items:center; justify-content:space-between; height:70px; gap:16px; }
+    .brand { display:flex; align-items:center; gap:12px; font-weight:800; font-size:1.12rem; }
+    .brand img { width:40px; height:40px; border-radius:12px; box-shadow:0 6px 18px rgba(56,189,248,.28); object-fit:cover; }
+    .nav-links { display:flex; align-items:center; gap:22px; font-size:.95rem; color:var(--muted); }
+    .nav-links a:hover { color:#fff; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:13px 24px; border-radius:999px; font-weight:700; font-size:.96rem; transition:transform .18s ease, box-shadow .18s ease; border:1px solid transparent; }
+    .btn-primary { background:linear-gradient(135deg,#38bdf8,#2563eb); color:#fff; box-shadow:0 12px 30px rgba(37,99,235,.42); }
+    .btn-primary:hover { transform:translateY(-2px); box-shadow:0 16px 36px rgba(56,189,248,.5); }
+    .btn-ghost { background:rgba(255,255,255,.05); border-color:var(--border); color:#e2e8f0; }
+    .btn-ghost:hover { background:rgba(56,189,248,.12); border-color:rgba(56,189,248,.5); }
+    .btn-sm { padding:9px 18px; font-size:.9rem; }
+    .hero { padding:68px 0 44px; }
+    .hero-box { display:grid; grid-template-columns:1.25fr .75fr; gap:36px; align-items:center; }
+    .pill { display:inline-flex; align-items:center; gap:8px; padding:6px 14px; border-radius:999px; background:rgba(56,189,248,.12); border:1px solid rgba(56,189,248,.35); color:#7dd3fc; font-size:.84rem; font-weight:700; margin-bottom:16px; }
+    h1 { font-size:clamp(2rem,4.2vw,3.2rem); line-height:1.12; font-weight:900; letter-spacing:-.02em; margin-bottom:16px; }
+    .gradient-text { background:linear-gradient(95deg,#7dd3fc,#38bdf8 45%,#818cf8); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .lead { font-size:1.06rem; color:#cbd5e1; max-width:600px; margin-bottom:26px; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:14px; }
+    .hero-card { background:var(--card); border:1px solid var(--border); border-radius:26px; padding:26px; text-align:center; box-shadow:0 24px 60px rgba(0,0,0,.5); }
+    .hero-card img { width:96px; height:96px; border-radius:24px; margin-bottom:14px; box-shadow:0 12px 30px rgba(56,189,248,.28); object-fit:cover; }
+    .hero-card h2 { font-size:1.25rem; margin-bottom:8px; }
+    .hero-card p { color:var(--muted); font-size:.92rem; margin-bottom:18px; }
+    section { padding:40px 0; }
+    .section-head { text-align:center; max-width:660px; margin:0 auto 30px; }
+    .section-head h2 { font-size:clamp(1.6rem,3vw,2.2rem); font-weight:800; margin-bottom:8px; }
+    .features-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .feat { background:var(--card); border:1px solid var(--border); border-radius:22px; padding:22px; }
+    .feat h3 { font-size:1.05rem; margin-bottom:8px; color:#e0f2fe; }
+    .feat p { color:var(--muted); font-size:.94rem; }
+    .facts-panel { background:var(--card); border:1px solid var(--border); border-radius:24px; padding:26px; margin-top:24px; }
+    .facts-panel h2 { font-size:1.3rem; margin-bottom:14px; }
+    .fact-list { list-style:none; display:grid; grid-template-columns:repeat(2,1fr); gap:12px 24px; }
+    .fact-list li { display:flex; justify-content:space-between; gap:12px; padding:10px 0; border-bottom:1px solid rgba(148,163,184,.14); font-size:.94rem; }
+    .fact-list span { color:var(--muted); }
+    .cta-box { background:linear-gradient(135deg,rgba(14,165,233,.18),rgba(99,102,241,.18)); border:1px solid rgba(56,189,248,.35); border-radius:28px; padding:44px 24px; text-align:center; margin:24px 0 40px; }
+    .cta-box h2 { font-size:clamp(1.6rem,3vw,2.2rem); margin-bottom:10px; }
+    .cta-box p { color:#cbd5e1; max-width:560px; margin:0 auto 24px; }
+    footer { border-top:1px solid rgba(148,163,184,.14); padding:30px 0 42px; color:var(--muted); font-size:.9rem; }
+    .foot { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; }
+    .foot-links { display:flex; gap:18px; }
+    .foot-links a:hover { color:#fff; }
+    @media (max-width:900px) {
+      .hero-box, .features-grid, .fact-list { grid-template-columns:1fr; }
+      .nav-links { display:none; }
+    }
+  </style>
 </head>
 <body>
-<header class="site-header">
+<header>
   <div class="container nav">
     <a class="brand" href="./">
-      <img class="brand-mark" src="../../assets/app-icons/deli-tv-play.png" alt="Logotipo Deli TV">
-      <span>Deli TV Grátis<small>TV ao Vivo &amp; Sinal Aberto</small></span>
+      <img src="../../assets/app-icons/deli-tv-play.png" alt="Ícone Deli TV Grátis">
+      <span>Deli TV Grátis</span>
     </a>
     <nav class="nav-links">
-      <a aria-current="page" href="./">Aplicativo</a>
-      <a href="/apps/deli-tv/privacy">Privacidade</a>
-      <a href="terms.html">Termos</a>
-      
+      <a href="../">Todos os Apps</a>
+      <a href="#recursos">Recursos</a>
+      <a href="privacy.html">Privacidade</a>
       <a href="mailto:jackson.dev.silva@gmail.com">Contato</a>
     </nav>
-    <button class="icon-button" data-theme-toggle type="button" aria-label="Alternar tema">🌓</button>
+    <a class="btn btn-primary btn-sm" href="https://play.google.com/store/apps/dev?id=6956893893828289907" target="_blank" rel="noopener">▶ Baixar na Play Store</a>
   </div>
 </header>
-
 <main>
-  <section class="page-hero">
+  <section class="hero">
+    <div class="container hero-box">
+      <div>
+        <span class="pill">⚡ Entretenimento &amp; TV Aberta ao Vivo</span>
+        <h1>Sua TV ao vivo onde estiver, no <span class="gradient-text">celular e na Smart TV.</span></h1>
+        <p class="lead">Assista a dezenas de canais de sinal aberto, notícias 24 horas, esportes, cinema, documentários e conteúdo infantil 100% grátis. Navegação fluida para toque no celular e experiência completa com controle remoto na televisão.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://play.google.com/store/apps/dev?id=6956893893828289907" target="_blank" rel="noopener">▶ Baixar Grátis na Google Play</a>
+          <a class="btn btn-ghost" href="privacy.html">Política de Privacidade</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <img src="../../assets/app-icons/deli-tv-play.png" alt="Deli TV Grátis">
+        <h2>Deli TV Grátis</h2>
+        <p>Aplicativo oficial desenvolvido por Silver's Apps para Android.</p>
+        <a class="btn btn-primary btn-sm" style="width:100%" href="https://play.google.com/store/apps/dev?id=6956893893828289907" target="_blank" rel="noopener">Instalar Agora ↗</a>
+      </div>
+    </div>
+  </section>
+  <section id="recursos">
     <div class="container">
-      <div class="breadcrumbs">
-        <a href="../../">Início</a><span>&gt;</span>
-        <a href="../../#apps">Apps</a><span>&gt;</span>Deli TV Grátis
+      <div class="section-head">
+        <h2>Principais Recursos</h2>
       </div>
-      <span class="eyebrow">Entretenimento &amp; TV Aberta ao Vivo</span>
-      <h1>Sua TV ao vivo onde estiver, no <span class="gradient-text">celular e na Smart TV.</span></h1>
-      <p class="lead">
-        Assista a dezenas de canais de sinal aberto, notícias 24 horas, esportes, cinema, documentários e conteúdo infantil 100% grátis. Navegação fluida para toque no celular e experiência completa com controle remoto na televisão.
-      </p>
-      <div class="actions">
-        <a class="button primary" href="/apps/deli-tv/privacy">Política de Privacidade</a>
-        <a class="button" href="terms.html">Termos de Uso</a>
-        
-        <a class="button" href="https://play.google.com/store/apps/dev?id=6956893893828289907" target="_blank" rel="noopener">Google Play ↗</a>
+      <div class="features-grid">
+        <div class="feat"><h3>📺 Canais ao Vivo em HD</h3><p>Ampla grade de emissoras de sinal público e aberto com seleção automática do melhor servidor e bitrate para sua velocidade.</p></div>
+        <div class="feat"><h3>📋 Guia EPG Completo</h3><p>Consulte o que está passando agora e as próximas atrações de cada emissora sem interromper a reprodução.</p></div>
+        <div class="feat"><h3>🎮 Feito para Celular e Smart TV</h3><p>Interface responsiva adaptada tanto para telas sensíveis ao toque quanto para controle remoto na Android TV, Google TV e TV Box.</p></div>
+        <div class="feat"><h3>📡 Google Cast / Chromecast</h3><p>Transmita seus canais prediletos direto do smartphone ou tablet para qualquer TV conectada na mesma rede Wi-Fi.</p></div>
+        <div class="feat"><h3>🔊 Suporte a Dual Áudio</h3><p>Alterne instantaneamente entre áudio dublado e original em transmissões com múltiplas faixas sonoras.</p></div>
+        <div class="feat"><h3>⭐ Favoritos e Histórico</h3><p>Marque seus canais favoritos com estrela e volte automaticamente para o último canal sintonizado ao reabrir o app.</p></div>
+        <div class="feat"><h3>🖼️ Picture-in-Picture (PiP)</h3><p>Continue assistindo ao vivo em uma janela flutuante no cantinho da tela enquanto utiliza outros apps no celular.</p></div>
+        <div class="feat"><h3>🛡️ 100% Grátis e Sem Cadastro</h3><p>Sem burocracia, sem pedidos de cartão de crédito e sem exigência de criar conta ou senhas. Abra e assista.</p></div>
       </div>
+      <div class="facts-panel"><h2>Ficha Técnica</h2><ul class="fact-list"><li><span>Aplicativo</span><strong>Deli TV Grátis</strong></li>
+<li><span>Desenvolvedor</span><strong>Jackson Silva (Silver's Apps)</strong></li>
+<li><span>Pacote Android</span><strong>com.jack.deli</strong></li>
+<li><span>Namespace</span><strong>br.com.popcorn.mobile</strong></li>
+<li><span>Versão Atual</span><strong>1.7 (Build 57)</strong></li>
+<li><span>Android TV / Leanback</span><strong>Totalmente Suportado</strong></li>
+<li><span>Smart TV webOS / Tizen</span><strong>Compatível</strong></li>
+<li><span>Google Cast (Chromecast)</span><strong>Integrado</strong></li>
+<li><span>Classificação</span><strong>Livre (Todas as idades)</strong></li>
+<li><span>Modelo</span><strong>100% Gratuito (com anúncios)</strong></li>
+<li><span>Conexão</span><strong>Necessária (Wi-Fi ou 4G/5G)</strong></li>
+</ul></div>
     </div>
   </section>
-
-  <section class="section">
-    <div class="container app-detail">
-      <article class="panel">
-        <h2>Principais Recursos e Diferenciais</h2>
-        <div class="feature-grid">
-          <div class="feature">
-            <strong>📺 Canais ao Vivo em HD</strong>
-            <p>Ampla grade de emissoras de sinal público e aberto com seleção automática do melhor servidor e bitrate para sua velocidade.</p>
-          </div>
-          <div class="feature">
-            <strong>📋 Guia EPG Completo</strong>
-            <p>Consulte o que está passando agora e as próximas atrações de cada emissora sem interromper a reprodução.</p>
-          </div>
-          <div class="feature">
-            <strong>🎮 Feito para Celular e Smart TV</strong>
-            <p>Interface responsiva adaptada tanto para telas sensíveis ao toque quanto para controle remoto na Android TV, Google TV e TV Box.</p>
-          </div>
-          <div class="feature">
-            <strong>📡 Google Cast / Chromecast</strong>
-            <p>Transmita seus canais prediletos direto do smartphone ou tablet para qualquer TV conectada na mesma rede Wi-Fi.</p>
-          </div>
-          <div class="feature">
-            <strong>🔊 Suporte a Dual Áudio</strong>
-            <p>Alterne instantaneamente entre áudio dublado e original em transmissões com múltiplas faixas sonoras.</p>
-          </div>
-          <div class="feature">
-            <strong>⭐ Favoritos e Histórico</strong>
-            <p>Marque seus canais favoritos com estrela e volte automaticamente para o último canal sintonizado ao reabrir o app.</p>
-          </div>
-          <div class="feature">
-            <strong>🖼️ Picture-in-Picture (PiP)</strong>
-            <p>Continue assistindo ao vivo em uma janela flutuante no cantinho da tela enquanto utiliza outros apps no celular.</p>
-          </div>
-          <div class="feature">
-            <strong>🛡️ 100% Grátis e Sem Cadastro</strong>
-            <p>Sem burocracia, sem pedidos de cartão de crédito e sem exigência de criar conta ou senhas. Abra e assista.</p>
-          </div>
-        </div>
-
-        <div style="margin-top: 36px; padding: 24px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface);">
-          <h3 style="margin-top: 0; font-size: 22px;">Perguntas Frequentes (FAQ)</h3>
-          <div style="display: grid; gap: 18px; margin-top: 14px;">
-            <div>
-              <strong style="color: var(--text); font-size: 16px;">O aplicativo é realmente gratuito?</strong>
-              <p style="margin: 4px 0 0; color: var(--muted); font-size: 14px;">Sim, o Deli TV é 100% gratuito. Não cobramos nenhuma taxa, assinatura ou mensalidade. Nas versões para celular, os anúncios são fornecidos pelo Google Mobile Ads (AdMob). O app também usa Firebase Analytics para registrar eventos de interação com canais e conteúdos, favoritos e início de transmissão. Consulte a Política de Privacidade para saber quais dados técnicos e identificadores os SDKs podem tratar.</p>
-            </div>
-            <div>
-              <strong style="color: var(--text); font-size: 16px;">Como assistir na Smart TV com controle remoto?</strong>
-              <p style="margin: 4px 0 0; color: var(--muted); font-size: 14px;">Basta instalar o Deli TV na sua Android TV, Google TV ou TV Box. O aplicativo detecta a TV automaticamente e habilita o modo Leanback com navegação completa pelas setas direcionais do controle.</p>
-            </div>
-            <div>
-              <strong style="color: var(--text); font-size: 16px;">O app coleta meus dados pessoais?</strong>
-              <p style="margin: 4px 0 0; color: var(--muted); font-size: 14px;">O Deli TV não pede dados cadastrais como nome, e-mail, telefone ou documentos. Porém, o Firebase Analytics e o Google AdMob podem tratar eventos de uso, identificadores do app ou aparelho, endereço IP, informações técnicas e interações com anúncios. Preferências e favoritos ficam armazenados localmente no aparelho. Consulte a Política de Privacidade para ver os detalhes.</p>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <aside class="panel">
-        <h2>Ficha Técnica</h2>
-        <ul class="fact-list">
-          <li><span>Aplicativo</span><strong>Deli TV Grátis</strong></li>
-          <li><span>Desenvolvedor</span><strong>Jackson Silva (Silver's Apps)</strong></li>
-          <li><span>Pacote Android</span><strong>com.jack.deli</strong></li>
-          <li><span>Namespace</span><strong>br.com.popcorn.mobile</strong></li>
-          <li><span>Versão Atual</span><strong>1.7 (Build 57)</strong></li>
-          <li><span>Android TV / Leanback</span><strong>Totalmente Suportado</strong></li>
-          <li><span>Smart TV webOS / Tizen</span><strong>Compatível</strong></li>
-          <li><span>Google Cast (Chromecast)</span><strong>Integrado</strong></li>
-          <li><span>Classificação</span><strong>Livre (Todas as idades)</strong></li>
-          <li><span>Modelo</span><strong>100% Gratuito (com anúncios)</strong></li>
-          <li><span>Conexão</span><strong>Necessária (Wi-Fi ou 4G/5G)</strong></li>
-        </ul>
-
-        <div style="margin-top: 24px; display: grid; gap: 10px;">
-          <a class="button primary" style="width: 100%;" href="/apps/deli-tv/privacy">Ver Política de Privacidade</a>
-          <a class="button" style="width: 100%;" href="terms.html">Termos de Uso</a>
-          
-        </div>
-      </aside>
+  <div class="container">
+    <div class="cta-box">
+      <h2>Experimente o Deli TV Grátis agora mesmo</h2>
+      <p>Baixe gratuitamente na Google Play Store e aproveite todos os recursos no seu Android.</p>
+      <a class="btn btn-primary" href="https://play.google.com/store/apps/dev?id=6956893893828289907" target="_blank" rel="noopener">▶ Instalar Deli TV Grátis</a>
     </div>
-  </section>
+  </div>
 </main>
-
-<footer class="footer">
-  <div class="container footer-grid">
-    <div>
-      <strong>Deli TV: Canais e TV Grátis</strong><br>
-      © <span data-year>2026</span> Deli TV • Jackson Silva. Todos os direitos reservados.
-    </div>
-    <div class="footer-links">
-      <a href="./">Aplicativo</a>
-      <a href="/apps/deli-tv/privacy">Privacidade</a>
-      <a href="terms.html">Termos de Uso</a>
-      
+<footer>
+  <div class="container foot">
+    <div><strong>Deli TV Grátis</strong> • © 2026 Jackson Conceição da Silva (Silver's Apps). Todos os direitos reservados.</div>
+    <div class="foot-links">
+      <a href="../">Outros Apps</a>
+      <a href="privacy.html">Privacidade</a>
       <a href="mailto:jackson.dev.silva@gmail.com">Contato</a>
     </div>
   </div>
 </footer>
 </body>
 </html>
-
-The focused UI element is 1 AXWebArea raw.githubusercontent.com/Jacker-s/Jacker-s/refs/heads/main/apps/deli-tv/index.html
